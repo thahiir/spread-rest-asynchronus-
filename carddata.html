@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Deyails</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+    .card{
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
+        grid-template-rows: auto;
+        /* row-gap: px; */
+        column-gap: 10px;
+        margin-top: 50px;
+    }
+    </style>
+
+</head>
+<body class="">
+    <div class="card mt-5 border-0"id="cardbody">
+        <p class="h1">User Details</p>
+
+    </div>
+
+
+
+
+
+
+<script>
+    fetch("https://jsonplaceholder.typicode.com/users")
+    .then(res =>res.json())
+    .then(data =>{
+        const cardbody = document.getElementById("cardbody");
+        cardbody.innerHTML = data.map(user =>`
+            <div class="card mb-3" style="max-width: 18rem;">
+  <div class="card-header fw-bold">${user.name}</div>
+  <div class="card-body">
+    <p class="card-title">${user.email}</p>
+    <p class="card-text">${user.address.city}</p>
+  </div>
+</div>
+
+        `).join("");
+    })
+    .catch(err => console.log(err))
+</script>
+    
+</body>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</html>
